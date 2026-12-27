@@ -1,0 +1,89 @@
+mysql> CREATE DATABASE company_db;
+Query OK, 1 row affected (0.05 sec)
+
+mysql> USE company_db
+Database changed
+
+mysql> CREATE TABLE employees (emp_id INT, emp_name VARCHAR(30), email VARCHAR(30), phone VARCHAR(10), dept_id INT, salary INT);
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> CREATE TABLE departments (dept_id INT, dept_name VARCHAR(30), location VARCHAR(50));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> INSERT INTO employees VALUES
+    -> (101, 'Neha Bhaskar', 'nb@gmail.com', '1234567890', 1, 200000),
+    -> (102, 'Shreya Ghosh', 'sg@gmail.com', '4321567890', 2, 300000),
+    -> (103, 'Amir Kumar', 'ak@gmail.com', '1234560987', 3, 250000),
+    -> (104, 'Trisha Singh', 'ts@gmail.com', '1234387190', 1, 205600),
+    -> (105, 'Pavitra Sharma', 'ps@gmail.com', '6739281705', 2, 350000);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+
+mysql> INSERT INTO departments VALUES
+    -> (1, 'Information Technology', '10th floor'),
+    -> (2, 'Research and Development', '9th floor'),
+    -> (3, 'Administration', '8th floor'),
+    -> (4, 'Legal and Compliance', '7th floor'),
+    -> (5, 'Customer Service', '2nd floor'),
+    -> (6, 'Operations', '6th floor'),
+    -> (7, 'Marketing', '3rd floor'),
+    -> (8, 'Human Resources', '1st floor'),
+    -> (9, 'Finance and Accounting', '5th floor'),
+    -> (10, 'Sales', '4th floor');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+
+(c) Update the salary of an employee using emp_id. For example: Update salary of employee with id 105.
+
+UPDATE employees
+SET salary = 360000
+WHERE emp_id = 105;
+
+
+(d) Delete an employee record using emp_id. After successful deletion, display: “Employee record deleted successfully!”
+
+$emp_id = 106;
+
+$query = "DELETE FROM employees WHERE emp_id = $emp_id";
+
+if (mysqli_query($con, $query)) {
+    echo "Employee record deleted successfully!";
+} 
+
+
+(e) Display all employees in descending order of salary.
+
+mysql> SELECT * FROM employees ORDER BY salary DESC;
++--------+----------------+-----------------+------------+---------+--------+
+| emp_id | emp_name       | email           | phone      | dept_id | salary |
++--------+----------------+-----------------+------------+---------+--------+
+|    105 | Pavitra Sharma | ps@gmail.com    | 6739281705 |       2 | 360000 |
+|    102 | Shreya Ghosh   | sg@gmail.com    | 4321567890 |       2 | 300000 |
+|    103 | Amir Kumar     | ak@gmail.com    | 1234560987 |       3 | 250000 |
+|    104 | Trisha Singh   | ts@gmail.com    | 1234387190 |       1 | 205600 |
+|    101 | Neha Bhaskar   | nb@gmail.com    | 1234567890 |       1 | 200000 |
+|    106 | Rahul          | rahul@gmail.com | 8208573184 |       4 | 100000 |
++--------+----------------+-----------------+------------+---------+--------+
+6 rows in set (0.05 sec)
+
+
+(g) Display the number of employees in each department.
+
+mysql> SELECT dept_name, COUNT(*) FROM employees RIGHT JOIN departments ON employees.dept_id = departments.dept_id GROUP BY dept_name;
++--------------------------+----------+
+| dept_name                | COUNT(*) |
++--------------------------+----------+
+| Information Technology   |        2 |
+| Research and Development |        2 |
+| Administration           |        1 |
+| Legal and Compliance     |        1 |
+| Customer Service         |        1 |
+| Operations               |        1 |
+| Marketing                |        1 |
+| Human Resources          |        1 |
+| Finance and Accounting   |        1 |
+| Sales                    |        1 |
++--------------------------+----------+
+10 rows in set (0.05 sec)
