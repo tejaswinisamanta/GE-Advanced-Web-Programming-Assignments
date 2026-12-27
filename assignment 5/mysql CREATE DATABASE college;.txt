@@ -1,0 +1,192 @@
+mysql> CREATE DATABASE college;
+Query OK, 1 row affected (0.07 sec)
+
+mysql> USE college;
+Database changed
+mysql> CREATE TABLE departments (
+    -> dept_id INT,
+    -> dept_name VARCHAR(50));
+Query OK, 0 rows affected (0.18 sec)
+
+mysql> CREATE TABLE students (
+    -> student_id INT,
+    -> first_name VARCHAR(50),
+    -> last_name VARCHAR(50),
+    -> gender VARCHAR(20),
+    -> phone INT,
+    -> email VARCHAR(20),
+    -> dept_id INT,
+    -> admission_year INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE courses (course_id INT, course_name VARCHAR(50), credits INT, dept_id INT);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE faculty (
+    -> faculty_id INT,
+    -> first_name VARCHAR(30),
+    -> last_name VARCHAR(30),
+    -> gender VARCHAR(10),
+    -> email VARCHAR(20),
+    -> phone INT,
+    -> designation VARCHAR(20),
+    -> qualification VARCHAR(30),
+    -> joining_date DATE,
+    -> salary INT,
+    -> dept_id INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE TABLE enrollments (
+    -> enrollment_id INT,
+    -> student_id INT,
+    -> course_id INT,
+    -> semester INT,
+    -> marks INT);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SHOW TABLES;
++-------------------+
+| Tables_in_college |
++-------------------+
+| courses           |
+| departments       |
+| enrollments       |
+| faculty           |
+| students          |
++-------------------+
+5 rows in set (0.13 sec)
+
+mysql> ALTER TABLE departments
+    -> ADD PRIMARY KEY (dept_id);
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE students
+    -> ADD PRIMARY KEY (student_id);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE courses
+    -> ADD PRIMARY KEY (course_id);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE enrollments
+    -> ADD PRIMARY KEY (enrollment_id);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE faculty
+    -> ADD PRIMARY KEY (faculty_id);
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE students
+    -> ADD CONSTRAINT fk_dept_id
+    -> FOREIGN KEY (dept_id)
+    -> REFERENCES departments(dept_id);
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE courses
+    -> ADD CONSTRAINT fk_courses_dept_id
+    -> FOREIGN KEY (dept_id)
+    -> REFERENCES departments(dept_id);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE faculty
+    -> ADD CONSTRAINT fk_faculty_dept_id
+    -> FOREIGN KEY (dept_id)
+    -> REFERENCES departments(dept_id);
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE enrollments
+    -> ADD CONSTRAINT fk_course_id
+    -> FOREIGN KEY (course_id)
+    -> REFERENCES courses(course_id);
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE enrollments
+    -> ADD CONSTRAINT fk_student_id
+    -> FOREIGN KEY (student_id)
+    -> REFERENCES students(student_id);
+Query OK, 0 rows affected (0.09 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO departments VALUES
+    -> (1, 'Mathematics'),
+    -> (2, 'Physics'),
+    -> (3, 'Computer Science'),
+    -> (4, 'Chemistry'),
+    -> (5, 'Zoology');
+Query OK, 5 rows affected (0.12 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE students
+    -> MODIFY phone VARCHAR(10);
+Query OK, 0 rows affected (0.18 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO students VALUES
+    -> (101, 'Tejaswini', 'Samanta', 'Female', '8208573184', 'tjsam@gmail.com', 1, 2024);
+Query OK, 1 row affected (0.02 sec)
+
+mysql> INSERT INTO students VALUES
+    -> (102, 'Anshika', 'Priya', 'Female', '8208897684', 'ansp@gmail.com', 2, 2024)
+    -> ;
+Query OK, 1 row affected (0.04 sec)
+
+mysql> INSERT INTO students VALUES
+    -> (103, 'Kriti', 'Sinha', 'Female', '8008353184', 'ksinha@gmail.com', 1, 2024),
+    -> (104, 'Nandini', 'Parsi', 'Female', '6789543210', 'nan@gmail.com', 4, 2025),
+    -> (105, 'Rahul', 'Sharma', 'Male', '6789872310', 'kr@gmail.com', 5, 2025);
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO courses VALUES
+    -> (11, 'Linear Algebra', 4, 1),
+    ->  (12, 'Mathematical Statistics', 4, 1),
+    -> (21, 'Electromagnetism', 4, 2),
+    -> (22, 'Quantum Mechanics', 4, 2),
+    -> (31, 'Artificial Intelligence', 4, 3),
+    ->  (32, 'Web Development', 4, 3),
+    -> (41, 'Organic Compunds', 4, 4),
+    -> (42, 'Inorganic Compunds', 4, 4),
+    ->  (51, 'Animal Behaviour', 4, 5),
+    -> (52, 'Physiology', 4, 5);
+Query OK, 10 rows affected (0.02 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE faculty
+    -> MODIFY phone VARCHAR(10);
+Query OK, 0 rows affected (0.24 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO faculty VALUES
+    -> (1, 'Sunila', 'Sharma', 'Female', 'ss@gmail.com', '7654899754', 'Dr.', 'PhD', '2000-08-08', 200000, 1);
+Query OK, 1 row affected (0.10 sec)
+
+mysql> INSERT INTO faculty VALUES
+    -> (2, 'Mahesh', 'Kumar', 'Male', 'mk@gmail.com', '9804899754', 'Dr.', 'PhD', '2002-01-07', 180000, 2),
+    ->  (3, 'Riya', 'Deshmukh', 'Female', 'rd@gmail.com', '9803647754', 'Dr.', 'PhD', '2005-03-02', 210000, 3),
+    ->  (4, 'Tina', 'Parmar', 'Female', 'tp@gmail.com', '9804091254', 'Dr.', 'PhD', '2001-09-01', 200000, 4),
+    ->  (5, 'Diya', 'Mirza', 'Female', 'dm@gmail.com', '9825349754', 'M.D.', 'PhD', '2008-01-06', 190000, 5);
+Query OK, 4 rows affected (0.02 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO enrollments VALUES
+    -> (11201, 101, 11, 2, 100),
+    -> (11202, 101, 12, 4, 99),
+    -> (11203, 102, 21, 2, 98),
+    -> (11204, 102, 22, 5, 97),
+    -> (11205, 103, 31, 6, 95),
+    -> (11206, 103, 32, 1, 96),
+    -> (11207, 104, 41, 3, 94),
+    -> (11208, 104, 42, 5, 92),
+    -> (11209, 105, 51, 2, 91),
+    -> (11210, 105, 52, 6, 93);
+Query OK, 10 rows affected (0.15 sec)
+Records: 10  Duplicates: 0  Warnings: 0

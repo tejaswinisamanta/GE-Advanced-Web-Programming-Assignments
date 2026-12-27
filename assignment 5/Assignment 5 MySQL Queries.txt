@@ -1,0 +1,344 @@
+SELECT & RETRIEVE
+
+1. Display all students.
+
+mysql> SELECT * FROM students;
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+| student_id | first_name | last_name | gender | phone      | email            | dept_id | admission_year |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+|        101 | Tejaswini  | Samanta   | Female | 8208573184 | tjsam@gmail.com  |       1 |           2024 |
+|        102 | Anshika    | Priya     | Female | 8208897684 | ansp@gmail.com   |       2 |           2024 |
+|        103 | Kriti      | Sinha     | Female | 8008353184 | ksinha@gmail.com |       1 |           2024 |
+|        104 | Nandini    | Parsi     | Female | 6789543210 | nan@gmail.com    |       4 |           2025 |
+|        105 | Rahul      | Sharma    | Male   | 6789872310 | kr@gmail.com     |       5 |           2025 |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+5 rows in set (0.10 sec)
+
+
+2. Display only first_name, last_name and email from students.
+
+mysql> SELECT first_name, last_name and email FROM students;
++------------+---------------------+
+| first_name | last_name and email |
++------------+---------------------+
+| Tejaswini  |                   0 |
+| Anshika    |                   0 |
+| Kriti      |                   0 |
+| Nandini    |                   0 |
+| Rahul      |                   0 |
++------------+---------------------+
+5 rows in set, 5 warnings (0.05 sec)
+
+
+3. Display all departments.
+
+mysql> SELECT * FROM departments;
++---------+------------------+
+| dept_id | dept_name        |
++---------+------------------+
+|       1 | Mathematics      |
+|       2 | Physics          |
+|       3 | Computer Science |
+|       4 | Chemistry        |
+|       5 | Zoology          |
++---------+------------------+
+5 rows in set (0.02 sec)
+
+
+4. Display all courses with their credits.
+
+mysql> SELECT course_name, credits FROM courses;
++-------------------------+---------+
+| course_name             | credits |
++-------------------------+---------+
+| Linear Algebra          |       4 |
+| Mathematical Statistics |       4 |
+| Electromagnetism        |       4 |
+| Quantum Mechanics       |       4 |
+| Artificial Intelligence |       4 |
+| Web Development         |       4 |
+| Organic Compunds        |       4 |
+| Inorganic Compunds      |       4 |
+| Animal Behaviour        |       4 |
+| Physiology              |       4 |
++-------------------------+---------+
+10 rows in set (0.01 sec)
+
+
+5. Display students from a particular department.
+
+mysql> SELECT * FROM students WHERE dept_id = 1;
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+| student_id | first_name | last_name | gender | phone      | email            | dept_id | admission_year |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+|        101 | Tejaswini  | Samanta   | Female | 8208573184 | tjsam@gmail.com  |       1 |           2024 |
+|        103 | Kriti      | Sinha     | Female | 8008353184 | ksinha@gmail.com |       1 |           2024 |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+2 rows in set (0.13 sec)
+
+
+6. Display students admitted after a specified year.
+
+mysql> SELECT * FROM students WHERE admission_year > 2024;
++------------+------------+-----------+--------+------------+---------------+---------+----------------+
+| student_id | first_name | last_name | gender | phone      | email         | dept_id | admission_year |
++------------+------------+-----------+--------+------------+---------------+---------+----------------+
+|        104 | Nandini    | Parsi     | Female | 6789543210 | nan@gmail.com |       4 |           2025 |
+|        105 | Rahul      | Sharma    | Male   | 6789872310 | kr@gmail.com  |       5 |           2025 |
++------------+------------+-----------+--------+------------+---------------+---------+----------------+
+2 rows in set (0.03 sec)
+
+
+7. Display students whose first name starts with 'A'.
+
+mysql> SELECT * FROM students WHERE first_name LIKE 'A%';
++------------+------------+-----------+--------+------------+----------------+---------+----------------+
+| student_id | first_name | last_name | gender | phone      | email          | dept_id | admission_year |
++------------+------------+-----------+--------+------------+----------------+---------+----------------+
+|        102 | Anshika    | Priya     | Female | 8208897684 | ansp@gmail.com |       2 |           2024 |
++------------+------------+-----------+--------+------------+----------------+---------+----------------+
+1 row in set (0.04 sec)
+
+
+8. Display students for whom an email is available using IS NOT NULL.
+
+mysql> SELECT * FROM students WHERE email IS NOT NULL;
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+| student_id | first_name | last_name | gender | phone      | email            | dept_id | admission_year |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+|        101 | Tejaswini  | Samanta   | Female | 8208573184 | tjsam@gmail.com  |       1 |           2024 |
+|        102 | Anshika    | Priya     | Female | 8208897684 | ansp@gmail.com   |       2 |           2024 |
+|        103 | Kriti      | Sinha     | Female | 8008353184 | ksinha@gmail.com |       1 |           2024 |
+|        104 | Nandini    | Parsi     | Female | 6789543210 | nan@gmail.com    |       4 |           2025 |
+|        105 | Rahul      | Sharma    | Male   | 6789872310 | kr@gmail.com     |       5 |           2025 |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+5 rows in set (0.01 sec)
+
+mysql> SELECT * FROM students LIMIT 5;
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+| student_id | first_name | last_name | gender | phone      | email            | dept_id | admission_year |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+|        101 | Tejaswini  | Samanta   | Female | 8208573184 | tjsam@gmail.com  |       1 |           2024 |
+|        102 | Anshika    | Priya     | Female | 8208897684 | ansp@gmail.com   |       2 |           2024 |
+|        103 | Kriti      | Sinha     | Female | 8008353184 | ksinha@gmail.com |       1 |           2024 |
+|        104 | Nandini    | Parsi     | Female | 6789543210 | nan@gmail.com    |       4 |           2025 |
+|        105 | Rahul      | Sharma    | Male   | 6789872310 | kr@gmail.com     |       5 |           2025 |
++------------+------------+-----------+--------+------------+------------------+---------+----------------+
+5 rows in set (0.00 sec)
+
+
+UPDATE
+
+9. Change a student's phone number.
+
+mysql> UPDATE students
+    -> SET phone = '8208573148'
+    -> WHERE first_name = 'Tejaswini';
+Query OK, 1 row affected (0.08 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+
+10.Change a student's email address.
+
+mysql> UPDATE students
+    -> SET email = 'ts@gmail.com'
+    -> WHERE first_name LIKE 'Tejaswini';
+Query OK, 1 row affected (0.05 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+
+11.Change the department of one student.
+
+mysql> UPDATE students
+    -> SET dept_id = 5
+    -> WHERE first_name LIKE 'Anshika';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+
+12.Update multiple rows using a WHERE condition.
+
+mysql> UPDATE courses
+    -> SET credits = 2
+    -> WHERE course_name LIKE 'A%';
+Query OK, 2 rows affected (0.04 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+
+DELETE
+
+13.Delete a student who has no enrollment records.
+
+mysql> DELETE FROM students WHERE student_id NOT IN (SELECT student_id FROM enrollments);
+Query OK, 0 rows affected (0.04 sec)
+
+
+14.Delete all enrollment records for a particular course.
+mysql> DELETE FROM enrollments WHERE course_id = 3;
+Query OK, 0 rows affected (0.03 sec)
+
+
+Aggregate Functions
+
+15.Count the total number of students.
+
+mysql> SELECT COUNT(*) FROM students;
++----------+
+| COUNT(*) |
++----------+
+|        5 |
++----------+
+1 row in set (0.01 sec)
+
+
+16.Count the number of students in each department.
+
+mysql> SELECT COUNT(*), dept_id FROM students GROUP BY dept_id;
++----------+---------+
+| COUNT(*) | dept_id |
++----------+---------+
+|        2 |       1 |
+|        1 |       4 |
+|        2 |       5 |
++----------+---------+
+3 rows in set (0.03 sec)
+
+
+17.Find the maximum, minimum and average marks.
+
+mysql> SELECT MIN(marks), MAX(marks), AVG(marks) FROM enrollments;
++------------+------------+------------+
+| MIN(marks) | MAX(marks) | AVG(marks) |
++------------+------------+------------+
+|         91 |        100 |    95.5000 |
++------------+------------+------------+
+1 row in set (0.04 sec)
+
+
+18.Find the average marks for each course.
+
+mysql> SELECT course_id, AVG(marks) FROM enrollments GROUP BY course_id;
++-----------+------------+
+| course_id | AVG(marks) |
++-----------+------------+
+|        11 |   100.0000 |
+|        12 |    99.0000 |
+|        21 |    98.0000 |
+|        22 |    97.0000 |
+|        31 |    95.0000 |
+|        32 |    96.0000 |
+|        41 |    94.0000 |
+|        42 |    92.0000 |
+|        51 |    91.0000 |
+|        52 |    93.0000 |
++-----------+------------+
+10 rows in set (0.00 sec)
+
+
+19.Count how many students are enrolled in each course.
+
+mysql> SELECT course_id, COUNT(student_id) FROM enrollments GROUP BY course_id;
++-----------+-------------------+
+| course_id | COUNT(student_id) |
++-----------+-------------------+
+|        11 |                 1 |
+|        12 |                 1 |
+|        21 |                 1 |
+|        22 |                 1 |
+|        31 |                 1 |
+|        32 |                 1 |
+|        41 |                 1 |
+|        42 |                 1 |
+|        51 |                 1 |
+|        52 |                 1 |
++-----------+-------------------+
+10 rows in set (0.00 sec)
+
+
+20.Display departments having more than 3 students using HAVING.
+
+mysql> SELECT dept_id, COUNT(student_id) AS no_of_students FROM students GROUP BY dept_id HAVING COUNT(student_id) > 3;
+Empty set (0.03 sec)
+
+
+JOINS
+
+21.Use INNER JOIN to display each student's name together with department name.
+
+mysql> SELECT dept_name, first_name, last_name FROM students JOIN departments ON students.dept_id = departments.dept_id;
++-------------+------------+-----------+
+| dept_name   | first_name | last_name |
++-------------+------------+-----------+
+| Mathematics | Tejaswini  | Samanta   |
+| Zoology     | Anshika    | Priya     |
+| Mathematics | Kriti      | Sinha     |
+| Chemistry   | Nandini    | Parsi     |
+| Zoology     | Rahul      | Sharma    |
++-------------+------------+-----------+
+5 rows in set (0.02 sec)
+
+
+22.Use INNER JOIN to display student name, course name and marks.
+
+mysql> SELECT course_name, first_name, last_name FROM students JOIN courses ON courses.dept_id = students.dept_id JOIN enrollments ON enrollments.course_id = courses.course_id;
++-------------------------+------------+-----------+
+| course_name             | first_name | last_name |
++-------------------------+------------+-----------+
+| Linear Algebra          | Tejaswini  | Samanta   |
+| Mathematical Statistics | Tejaswini  | Samanta   |
+| Animal Behaviour        | Anshika    | Priya     |
+| Physiology              | Anshika    | Priya     |
+| Linear Algebra          | Kriti      | Sinha     |
+| Mathematical Statistics | Kriti      | Sinha     |
+| Organic Compunds        | Nandini    | Parsi     |
+| Inorganic Compunds      | Nandini    | Parsi     |
+| Animal Behaviour        | Rahul      | Sharma    |
+| Physiology              | Rahul      | Sharma    |
++-------------------------+------------+-----------+
+10 rows in set (0.05 sec)
+
+
+23.Use LEFT JOIN to display all courses, including courses with no enrollments.
+
+mysql> SELECT c.course_id, c.course_name, e.enrollment_id
+    -> FROM courses c
+    -> LEFT JOIN enrollments e
+    -> ON c.course_id = e.course_id;
++-----------+-------------------------+---------------+
+| course_id | course_name             | enrollment_id |
++-----------+-------------------------+---------------+
+|        11 | Linear Algebra          |         11201 |
+|        12 | Mathematical Statistics |         11202 |
+|        21 | Electromagnetism        |         11203 |
+|        22 | Quantum Mechanics       |         11204 |
+|        31 | Artificial Intelligence |         11205 |
+|        32 | Web Development         |         11206 |
+|        41 | Organic Compunds        |         11207 |
+|        42 | Inorganic Compunds      |         11208 |
+|        51 | Animal Behaviour        |         11209 |
+|        52 | Physiology              |         11210 |
++-----------+-------------------------+---------------+
+10 rows in set (0.00 sec)
+
+
+24.Find departments that currently have no students.
+
+mysql> SELECT d.dept_id, d.dept_name
+    -> FROM departments d
+    -> LEFT JOIN students s
+    -> ON d.dept_id = s.dept_id
+    -> WHERE s.student_id IS NULL;
++---------+------------------+
+| dept_id | dept_name        |
++---------+------------------+
+|       2 | Physics          |
+|       3 | Computer Science |
++---------+------------------+
+2 rows in set (0.01 sec)
+
+
+
+
+
+
+
