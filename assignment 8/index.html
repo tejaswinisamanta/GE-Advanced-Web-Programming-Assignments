@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery and JSON</title>
+
+    <style>
+        .btn1 {
+            background: blue;
+            color: white;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn2 {
+            background: red;
+            color: yellow;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #output {
+            color: green;
+        }
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <button id="btn1" class="btn1">
+        Change Background
+    </button>
+
+    <br><br>
+
+    <label for="text">Text:</label>
+    <input type="text" id="text" name="text">
+
+    <button id="btn2" class="btn2">
+        Change Color
+    </button>
+
+    <br><br>
+
+    <p id="output">Original text</p>
+
+    <button id="btn3">Change Text</button>
+
+    <script>
+        $(document).ready(function () {
+
+            // 1. Select an element using ID
+            $("#btn1").click(function () {
+                $("body").css("background-color", "lightyellow");
+            });
+
+            // 2. Select an element using class
+            $(".btn2").click(function () {
+                $(this).css("color", "white");
+            });
+
+            // 3. Select an element using its name attribute
+            $("input[name='text']").click(function () {
+                $(this).css("background-color", "lightblue");
+            });
+
+            // 4. Select an element using its element name
+            $("p").click(function () {
+                $(this).css("color", "purple");
+            });
+
+            // 5. Change text contents using a button click
+            $("#btn3").click(function () {
+                let text = $("#text").val();
+                $("#output").text(text);
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
+
